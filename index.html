@@ -1,0 +1,1153 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEYOND LIMITS | Bản lĩnh vượt khó</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #f5f7ff;
+  --surface: #ffffff;
+  --text: #202747;
+  --muted: #727b98;
+  --primary: #6558e8;
+  --secondary: #a69cff;
+  --pink: #f39ab8;
+  --blue: #75b9ed;
+  --green: #70c9a5;
+  --border: #e8eafa;
+  --shadow: 0 15px 45px rgba(50,55,120,.09);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body.dark {
+  --bg: #11152a;
+  --surface: #1c2240;
+  --text: #f1f2ff;
+  --muted: #b0b5d1;
+  --border: #343a5d;
+  --shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 4px;
+  width: 0;
+  background: linear-gradient(90deg,var(--pink),var(--primary));
+  z-index: 9999;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0,0,0,.03);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--pink); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+nav a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: .25s;
+}
+
+nav a:hover { color: var(--primary); }
+
+.nav-buttons { display: flex; gap: 8px; }
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+
+.menu-btn { display: none; }
+
+.hero {
+  min-height: 680px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%,#e5dfff 0,transparent 30%),
+    radial-gradient(circle at 10% 90%,#ffe4ed 0,transparent 32%),
+    var(--bg);
+}
+
+.hero-content { max-width: 760px; position: relative; z-index: 2; }
+
+.eyebrow {
+  display: inline-block;
+  background: #eeeaff;
+  color: #6558e8;
+  border-radius: 50px;
+  padding: 8px 17px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px,8vw,88px);
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -4px;
+}
+
+.gradient {
+  background: linear-gradient(100deg,#6558e8,#ed8eaf);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 16px;
+  margin: 25px 0 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 23px;
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .25s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 8px 20px #6558e84a;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-left: 8px;
+  background: var(--surface);
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.hero-decoration {
+  position: absolute;
+  right: 8%;
+  top: 22%;
+  font-size: 220px;
+  opacity: .12;
+  transform: rotate(-15deg);
+}
+
+section { padding: 90px 8%; }
+
+.section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.section-tag {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-head h2 {
+  font-size: clamp(28px,4vw,43px);
+  line-height: 1.25;
+  margin: 12px 0;
+  font-weight: 900;
+}
+
+.section-head p { color: var(--muted); font-size: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 27px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.card:hover { transform: translateY(-6px); }
+
+.card-icon {
+  width: 53px;
+  height: 53px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  background: #eeeaff;
+  margin-bottom: 18px;
+}
+
+.card h3 { font-size: 17px; margin-bottom: 9px; }
+.card p { color: var(--muted); font-size: 13px; }
+
+.purple { background: #eeeaff; }
+.pink { background: #ffedf3; }
+.blue { background: #e8f5ff; }
+.green { background: #e6f8f0; }
+.yellow { background: #fff5dd; }
+
+.alt { background: var(--surface); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.visual {
+  min-height: 300px;
+  border-radius: 28px;
+  background: linear-gradient(135deg,#e5e0ff,#ffe6ef);
+  display: grid;
+  place-items: center;
+  font-size: 130px;
+}
+
+.check-list { list-style: none; margin-top: 20px; }
+.check-list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+.check-list li::before {
+  content: "✓";
+  color: var(--green);
+  font-weight: 900;
+  margin-right: 12px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: #eeeaff;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.timeline {
+  max-width: 850px;
+  margin: auto;
+  border-left: 3px solid var(--secondary);
+  padding-left: 30px;
+}
+
+.timeline-item { position: relative; margin-bottom: 28px; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 8px;
+  width: 15px;
+  height: 15px;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 4px solid var(--bg);
+}
+.timeline-item h3 { font-size: 16px; }
+.timeline-item p { font-size: 13px; color: var(--muted); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.step {
+  padding: 25px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.step strong {
+  display: block;
+  font-size: 34px;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.step h3 { font-size: 15px; }
+.step p { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+.scenario {
+  background: var(--surface);
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 15px;
+}
+
+.scenario h3 { font-size: 16px; margin-bottom: 10px; }
+.scenario p { color: var(--muted); font-size: 13px; }
+
+.danger { color: #df6681; font-weight: 800; }
+.safe { color: #38a77a; font-weight: 800; }
+
+.game-box {
+  max-width: 780px;
+  margin: auto;
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 25px;
+}
+
+.game-label {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#question {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 18px 0 23px;
+}
+
+.answers { display: grid; gap: 11px; }
+
+.answer {
+  padding: 14px 17px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 13px;
+  text-align: left;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.answer:hover { border-color: var(--primary); background: #eeeaff; color: #4f43ca; }
+
+.answer.correct { background: #e3f8ed; border-color: #70c9a5; color: #167b52; }
+.answer.wrong { background: #ffe9ed; border-color: #f39ab8; color: #bb4966; }
+
+#feedback {
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.game-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  gap: 12px;
+}
+
+.score {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 7px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+#game-progress {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  transition: .3s;
+}
+
+.quiz-info {
+  text-align: center;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.message-box {
+  background: linear-gradient(120deg,#6558e8,#a18eea,#e58eae);
+  color: white;
+  text-align: center;
+  border-radius: 28px;
+  padding: 65px 25px;
+}
+
+.message-box h2 { font-size: clamp(27px,5vw,44px); }
+.message-box p { margin-top: 15px; font-size: 14px; opacity: .9; }
+
+.members {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 15px;
+}
+
+.member {
+  text-align: center;
+  padding: 25px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.member:hover { transform: translateY(-5px); }
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: linear-gradient(135deg,#e9e4ff,#ffe4ed);
+}
+
+.member h3 { font-size: 12px; }
+.member p { font-size: 10px; color: var(--muted); margin-top: 5px; }
+
+footer {
+  padding: 35px 8%;
+  text-align: center;
+  background: #202747;
+  color: white;
+}
+
+footer h3 { letter-spacing: 2px; font-size: 20px; }
+footer p { font-size: 11px; opacity: .7; margin-top: 8px; }
+
+.back-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 14px;
+  background: var(--primary);
+  color: white;
+  font-size: 20px;
+  box-shadow: var(--shadow);
+  z-index: 500;
+}
+
+@media(max-width:900px) {
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: var(--surface);
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+  nav.show { display: flex; }
+  .menu-btn { display: inline-block; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .members { grid-template-columns: repeat(2,1fr); }
+  .two-col { grid-template-columns: 1fr; }
+}
+
+@media(max-width:580px) {
+  .hero { min-height: 580px; padding: 75px 7%; }
+  .hero h1 { letter-spacing: -2px; }
+  .hero-decoration { font-size: 120px; right: 5%; top: 10%; }
+  section { padding: 65px 6%; }
+  .grid, .steps { grid-template-columns: 1fr; }
+  .game-box { padding: 22px; }
+  .members { grid-template-columns: repeat(2,1fr); }
+  .btn-outline { margin: 10px 0 0; }
+}
+</style>
+</head>
+
+<body>
+<div id="progress"></div>
+
+<header>
+  <a href="#home" class="logo">BEYOND<span>.</span>LIMITS</a>
+
+  <nav id="nav">
+    <a href="#about">Dự án</a>
+    <a href="#challenges">Vượt khó</a>
+    <a href="#safety">An toàn</a>
+    <a href="#situations">Tình huống</a>
+    <a href="#game">Trò chơi</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#team">Về nhóm</a>
+  </nav>
+
+  <div class="nav-buttons">
+    <button class="icon-btn" onclick="toggleDark()" title="Đổi giao diện">◐</button>
+    <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- 01. HOME -->
+<div class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">DỰ ÁN HOẠT ĐỘNG TRẢI NGHIỆM · KHỐI 7</span>
+    <h1>BẢN LĨNH<br><span class="gradient">VƯỢT KHÓ.</span></h1>
+    <p>
+      An toàn để trưởng thành. Hành trình học cách đối diện với thử thách,
+      làm chủ bản thân và biết bảo vệ chính mình.
+    </p>
+    <a href="#about" class="btn btn-primary">Khám phá dự án →</a>
+    <a href="#game" class="btn btn-outline">Thử thách ngay</a>
+  </div>
+  <div class="hero-decoration">✦</div>
+</div>
+
+<!-- 02. ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <span class="section-tag">01 · ABOUT THE PROJECT</span>
+    <h2>Trưởng thành bắt đầu từ <span class="gradient">chính mình</span></h2>
+    <p>Mỗi thử thách là một cơ hội để hiểu bản thân và rèn luyện bản lĩnh.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon purple">🎯</div>
+      <h3>Mục tiêu</h3>
+      <p>Nhận diện khó khăn, xây dựng cách giải quyết và rèn luyện khả năng tự bảo vệ.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon pink">🌱</div>
+      <h3>Giá trị</h3>
+      <p>Nuôi dưỡng sự tự tin, kiên trì, chủ động và trách nhiệm với bản thân.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">🛡️</div>
+      <h3>Thông điệp</h3>
+      <p>Biết vượt khó không có nghĩa là phải chịu đựng một mình. Biết tìm kiếm sự giúp đỡ cũng là bản lĩnh.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03. CHALLENGES -->
+<section class="alt" id="challenges">
+  <div class="section-head">
+    <span class="section-tag">02 · CHALLENGES</span>
+    <h2>Những thử thách của tuổi học trò</h2>
+    <p>Khó khăn là điều bình thường. Điều quan trọng là cách chúng ta đối diện.</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <span class="pill">THỬ THÁCH 01</span>
+      <h2>Áp lực học tập</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:12px">
+        Bài tập nhiều, kiến thức khó, kỳ vọng về kết quả học tập
+        đôi khi khiến học sinh cảm thấy quá tải.
+      </p>
+      <ul class="check-list">
+        <li>Chưa biết cách quản lý thời gian.</li>
+        <li>Thiếu phương pháp học phù hợp.</li>
+        <li>Ngại hỏi khi chưa hiểu bài.</li>
+        <li>Dễ mất tự tin khi kết quả chưa tốt.</li>
+      </ul>
+    </div>
+    <div class="visual">📚</div>
+  </div>
+
+  <div class="two-col" style="margin-top:65px">
+    <div class="visual">🤝</div>
+    <div>
+      <span class="pill">THỬ THÁCH 02</span>
+      <h2>Mâu thuẫn trong tình bạn</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:12px">
+        Hiểu lầm, bất đồng quan điểm hoặc cảm giác bị cô lập
+        có thể ảnh hưởng đến tâm trạng và việc học.
+      </p>
+      <ul class="check-list">
+        <li>Khó chia sẻ cảm xúc của mình.</li>
+        <li>Thiếu kỹ năng lắng nghe.</li>
+        <li>Dễ phản ứng nóng vội.</li>
+        <li>Ngại tìm người hỗ trợ khi cần.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04. SOLUTIONS -->
+<section id="solutions">
+  <div class="section-head">
+    <span class="section-tag">03 · SOLUTIONS</span>
+    <h2>Biến khó khăn thành cơ hội</h2>
+    <p>Không cần giải quyết mọi thứ trong một ngày. Hãy bắt đầu từ những bước nhỏ.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon blue">🗓️</div>
+      <h3>Lập kế hoạch học tập</h3>
+      <p>Chia nhiệm vụ lớn thành những phần nhỏ, ưu tiên việc quan trọng và dành thời gian nghỉ ngơi.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">🙋</div>
+      <h3>Chủ động hỏi</h3>
+      <p>Trao đổi với giáo viên, bạn bè hoặc người thân khi gặp kiến thức chưa hiểu.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon pink">💬</div>
+      <h3>Giao tiếp tích cực</h3>
+      <p>Bình tĩnh lắng nghe, diễn đạt cảm xúc rõ ràng và tôn trọng sự khác biệt.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon yellow">🧩</div>
+      <h3>Tìm cách giải quyết</h3>
+      <p>Xác định vấn đề, cân nhắc lựa chọn và nhờ người đáng tin cậy hỗ trợ khi cần.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon purple">🌟</div>
+      <h3>Ghi nhận tiến bộ</h3>
+      <p>Trân trọng những nỗ lực nhỏ thay vì chỉ chú ý đến kết quả cuối cùng.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">🤝</div>
+      <h3>Không đơn độc</h3>
+      <p>Tìm đến người thân, thầy cô hoặc người lớn đáng tin cậy khi khó khăn vượt quá khả năng.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05. ACTION PLAN -->
+<section class="alt" id="plan">
+  <div class="section-head">
+    <span class="section-tag">04 · ACTION PLAN</span>
+    <h2>Kế hoạch hành động 4 tuần</h2>
+    <p>Mục tiêu: hình thành thói quen học tập chủ động và biết tìm kiếm sự hỗ trợ.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="pill">TUẦN 01</span>
+      <h3>Nhận diện khó khăn</h3>
+      <p>Ghi lại những môn học hoặc nhiệm vụ khiến bản thân gặp trở ngại. Xác định nguyên nhân.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill">TUẦN 02</span>
+      <h3>Lập thời gian biểu</h3>
+      <p>Chia thời gian hợp lý cho học tập, nghỉ ngơi và hoạt động cá nhân.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill">TUẦN 03</span>
+      <h3>Chủ động thực hiện</h3>
+      <p>Hoàn thành nhiệm vụ theo kế hoạch, hỏi thầy cô hoặc bạn bè khi chưa hiểu bài.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="pill">TUẦN 04</span>
+      <h3>Đánh giá và điều chỉnh</h3>
+      <p>Nhìn lại tiến bộ, nhận diện điều chưa phù hợp và điều chỉnh kế hoạch.</p>
+    </div>
+  </div>
+
+  <div class="card" style="max-width:850px;margin:35px auto 0">
+    <h3>Người đồng hành</h3>
+    <p>Giáo viên chủ nhiệm, giáo viên bộ môn, cha mẹ và bạn bè đáng tin cậy.</p>
+    <br>
+    <h3>Tiêu chí đánh giá</h3>
+    <p>Thực hiện kế hoạch đều đặn, chủ động hỏi khi cần và nhận thấy sự tiến bộ trong học tập.</p>
+  </div>
+</section>
+
+<!-- 06. SAFETY -->
+<section id="safety">
+  <div class="section-head">
+    <span class="section-tag">05 · PERSONAL SAFETY</span>
+    <h2>Nhận diện nguy hiểm – Chủ động bảo vệ</h2>
+    <p>Nhận biết dấu hiệu bất thường để có phản ứng an toàn và kịp thời.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon pink">📱</div>
+      <h3>Nguy hiểm trên mạng</h3>
+      <p><span class="danger">Dấu hiệu:</span> Người lạ hỏi thông tin riêng tư, gửi liên kết đáng ngờ, đe dọa hoặc dụ dỗ.</p>
+      <p style="margin-top:10px"><span class="safe">Ứng phó:</span> Không cung cấp thông tin, không gặp người lạ, lưu lại bằng chứng phù hợp và báo người lớn.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon yellow">🏫</div>
+      <h3>Bắt nạt học đường</h3>
+      <p><span class="danger">Dấu hiệu:</span> Bị xúc phạm, đe dọa, cô lập hoặc chứng kiến hành vi bắt nạt.</p>
+      <p style="margin-top:10px"><span class="safe">Ứng phó:</span> Rời khỏi tình huống không an toàn, báo giáo viên và người lớn đáng tin cậy.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">🚶</div>
+      <h3>Người lạ tiếp cận</h3>
+      <p><span class="danger">Dấu hiệu:</span> Người lạ yêu cầu đi theo, giữ bí mật hoặc tự nhận được gia đình nhờ đón.</p>
+      <p style="margin-top:10px"><span class="safe">Ứng phó:</span> Từ chối, đi đến nơi đông người an toàn và liên hệ người thân hoặc thầy cô.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07. SAFETY STEPS -->
+<section class="alt" id="skills">
+  <div class="section-head">
+    <span class="section-tag">06 · SAFETY SKILLS</span>
+    <h2>Quy tắc 3 bước: TỪ CHỐI – RỜI ĐI – TÌM GIÚP ĐỠ</h2>
+    <p>Hãy ghi nhớ ba hành động quan trọng khi gặp tình huống khiến bản thân cảm thấy không an toàn.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <strong>01</strong>
+      <h3>🛑 TỪ CHỐI</h3>
+      <p>Nói rõ ràng rằng mình không đồng ý. Không làm theo yêu cầu khiến bản thân cảm thấy không an toàn.</p>
+    </div>
+    <div class="step">
+      <strong>02</strong>
+      <h3>🚶 RỜI ĐI</h3>
+      <p>Di chuyển đến nơi đông người, khu vực có nhân viên bảo vệ hoặc người lớn đáng tin cậy.</p>
+    </div>
+    <div class="step">
+      <strong>03</strong>
+      <h3>📢 TÌM GIÚP ĐỠ</h3>
+      <p>Báo ngay cho cha mẹ, giáo viên, bảo vệ hoặc cơ quan có trách nhiệm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08. SITUATIONS -->
+<section id="situations">
+  <div class="section-head">
+    <span class="section-tag">07 · REAL-LIFE SITUATIONS</span>
+    <h2>Nếu điều đó xảy ra thì sao?</h2>
+    <p>Một số tình huống thực tế và cách xử lý an toàn.</p>
+  </div>
+
+  <div class="scenario">
+    <span class="pill">TÌNH HUỐNG 01</span>
+    <h3>Người lạ nói rằng bố mẹ nhờ đến đón bạn.</h3>
+    <p><b>Không nên:</b> Tự ý đi theo hoặc lên xe.</p>
+    <p><b>Nên làm:</b> Từ chối, giữ khoảng cách, đến nơi có người lớn đáng tin cậy và gọi xác nhận với cha mẹ bằng số điện thoại đã biết.</p>
+  </div>
+
+  <div class="scenario">
+    <span class="pill">TÌNH HUỐNG 02</span>
+    <h3>Bạn chứng kiến một học sinh bị bắt nạt.</h3>
+    <p><b>Không nên:</b> Tự mình đối đầu với người đang gây nguy hiểm.</p>
+    <p><b>Nên làm:</b> Báo giáo viên hoặc người lớn có trách nhiệm, hỗ trợ bạn bị ảnh hưởng đến nơi an toàn.</p>
+  </div>
+
+  <div class="scenario">
+    <span class="pill">TÌNH HUỐNG 03</span>
+    <h3>Một tài khoản lạ yêu cầu gửi thông tin cá nhân.</h3>
+    <p><b>Không nên:</b> Chia sẻ địa chỉ, trường học, số điện thoại hoặc hình ảnh riêng tư.</p>
+    <p><b>Nên làm:</b> Dừng trò chuyện, chặn và báo cáo tài khoản, thông báo cho người lớn đáng tin cậy.</p>
+  </div>
+</section>
+
+<!-- 09. HELP -->
+<section class="alt" id="help">
+  <div class="section-head">
+    <span class="section-tag">08 · ASK FOR HELP</span>
+    <h2>Biết tìm kiếm sự giúp đỡ là bản lĩnh</h2>
+    <p>Không phải mọi tình huống đều có thể tự giải quyết. Hãy tìm đúng người hỗ trợ.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon pink">👨‍👩‍👧</div>
+      <h3>Gia đình</h3>
+      <p>Cha mẹ, anh chị hoặc người thân đáng tin cậy.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">👩‍🏫</div>
+      <h3>Nhà trường</h3>
+      <p>Giáo viên chủ nhiệm, giáo viên bộ môn, tư vấn học đường và bảo vệ.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">☎️</div>
+      <h3>Đường dây hỗ trợ</h3>
+      <p>111 – Tổng đài quốc gia bảo vệ trẻ em.<br>
+      113 – Công an.<br>
+      115 – Cấp cứu y tế.</p>
+    </div>
+  </div>
+  <p class="quiz-info">Khi có nguy hiểm khẩn cấp, hãy tìm người lớn đáng tin cậy và gọi số phù hợp để được hỗ trợ.</p>
+</section>
+
+<!-- 10. GAME -->
+<section id="game">
+  <div class="section-head">
+    <span class="section-tag">09 · INTERACTIVE GAME</span>
+    <h2>🎮 THE SURVIVAL CHALLENGE</h2>
+    <p>5 thử thách – 5 quyết định. Bạn sẽ chọn cách xử lý nào?</p>
+  </div>
+
+  <div class="game-box">
+    <div class="game-label">BEYOND LIMITS · SAFETY QUEST</div>
+    <div class="progress-track"><div id="game-progress"></div></div>
+    <div class="game-controls">
+      <span class="score" id="game-number">THỬ THÁCH 1 / 5</span>
+      <span class="score" id="game-score">⭐ Điểm: 0</span>
+    </div>
+    <div id="question">Đang tải câu hỏi...</div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback"></div>
+    <div class="game-controls">
+      <span class="score" id="game-status">Hãy chọn đáp án đúng!</span>
+      <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Tiếp theo →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 11. QUIZ -->
+<section class="alt" id="quiz">
+  <div class="section-head">
+    <span class="section-tag">10 · KNOWLEDGE CHECK</span>
+    <h2>Kiểm tra kiến thức của bạn</h2>
+    <p>Hãy thử trả lời những câu hỏi nhanh về trách nhiệm với bản thân.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon purple">🧠</div>
+      <h3>Vượt khó là gì?</h3>
+      <p>Là nhận diện trở ngại, kiên trì tìm giải pháp phù hợp và chủ động nhờ hỗ trợ khi cần.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon pink">🛡️</div>
+      <h3>An toàn là gì?</h3>
+      <p>Là biết nhận diện nguy cơ, tránh xa tình huống nguy hiểm và tìm kiếm sự giúp đỡ.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon green">🌟</div>
+      <h3>Trách nhiệm là gì?</h3>
+      <p>Là biết quan tâm đến bản thân, suy nghĩ trước khi hành động và chịu trách nhiệm với lựa chọn của mình.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12. HABITS -->
+<section id="habits">
+  <div class="section-head">
+    <span class="section-tag">11 · DAILY HABITS</span>
+    <h2>5 thói quen nhỏ – Thay đổi lớn</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="card-icon blue">⏰</div><h3>Quản lý thời gian</h3><p>Chủ động sắp xếp công việc mỗi ngày.</p></div>
+    <div class="card"><div class="card-icon green">📖</div><h3>Học hỏi liên tục</h3><p>Không ngại đặt câu hỏi và sửa sai.</p></div>
+    <div class="card"><div class="card-icon pink">💗</div><h3>Quan tâm bản thân</h3><p>Chú ý đến cảm xúc và nhu cầu của mình.</p></div>
+    <div class="card"><div class="card-icon yellow">🧭</div><h3>Suy nghĩ trước khi làm</h3><p>Cân nhắc hậu quả và lựa chọn an toàn.</p></div>
+    <div class="card"><div class="card-icon purple">🤝</div><h3>Chủ động tìm hỗ trợ</h3><p>Chia sẻ với người đáng tin cậy khi cần.</p></div>
+  </div>
+</section>
+
+<!-- 13. MESSAGE -->
+<section>
+  <div class="message-box">
+    <span style="font-size:12px;letter-spacing:3px;font-weight:800">OUR MESSAGE</span>
+    <h2>VƯỢT THỬ THÁCH<br>VỮNG BẢN LĨNH<br>SỐNG AN TOÀN.</h2>
+    <p>Không ngại khó khăn. Không xem nhẹ an toàn. Không ngần ngại tìm kiếm sự giúp đỡ.</p>
+  </div>
+</section>
+
+<!-- 14. TEAM -->
+<section class="alt" id="team">
+  <div class="section-head">
+    <span class="section-tag">12 · MEET THE TEAM</span>
+    <h2>Meet <span class="gradient">BEYOND LIMITS</span></h2>
+    <p>5 thành viên – Một hành trình – Chung tinh thần vượt khó.</p>
+  </div>
+
+  <div class="members">
+    <div class="member">
+      <div class="avatar">🌷</div>
+      <h3>Phạm Trần<br>Thủy Tiên</h3>
+      <p>TEAM MEMBER 01</p>
+    </div>
+    <div class="member">
+      <div class="avatar">🦋</div>
+      <h3>Lương<br>Bảo Ngọc</h3>
+      <p>TEAM MEMBER 02</p>
+    </div>
+    <div class="member">
+      <div class="avatar">🌟</div>
+      <h3>Nguyễn Lê<br>Gia Bảo</h3>
+      <p>TEAM MEMBER 03</p>
+    </div>
+    <div class="member">
+      <div class="avatar">🌸</div>
+      <h3>Trương<br>Mi Na</h3>
+      <p>TEAM MEMBER 04</p>
+    </div>
+    <div class="member">
+      <div class="avatar">🚀</div>
+      <h3>Nguyễn Bá<br>Minh Khang</h3>
+      <p>TEAM MEMBER 05</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15. END -->
+<section id="end">
+  <div class="section-head">
+    <span class="section-tag">THE END · BUT NOT THE JOURNEY</span>
+    <h2>Hành trình trưởng thành bắt đầu từ hôm nay.</h2>
+    <p>Cảm ơn bạn đã đồng hành cùng BEYOND LIMITS!</p>
+    <br>
+    <a href="#home" class="btn btn-primary">Quay về đầu trang ↑</a>
+  </div>
+</section>
+
+<footer>
+  <h3>BEYOND LIMITS</h3>
+  <p>BẢN LĨNH VƯỢT KHÓ – AN TOÀN ĐỂ TRƯỞNG THÀNH</p>
+  <p style="margin-top:15px">Dự án Hoạt động trải nghiệm và hướng nghiệp · Khối 7 · 2026–2027</p>
+</footer>
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// MENU
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("show");
+}
+
+// DARK MODE
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+// SCROLL PROGRESS
+window.addEventListener("scroll", () => {
+  let scroll = document.documentElement.scrollTop;
+  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById("progress").style.width = (scroll / height * 100) + "%";
+});
+
+// GAME DATA
+const questions = [
+  {
+    q: "Một người lạ nói rằng bố mẹ nhờ họ đến đón bạn. Bạn nên làm gì?",
+    a: [
+      "Đi theo vì người đó biết tên bố mẹ.",
+      "Từ chối, đến nơi an toàn và gọi xác nhận với cha mẹ.",
+      "Đi theo nhưng không nói chuyện."
+    ],
+    correct: 1,
+    explain: "Chính xác! Không tự ý đi theo người lạ. Hãy xác nhận thông tin với cha mẹ qua số liên lạc đã biết."
+  },
+  {
+    q: "Khi gặp một bài tập khó, cách nào phù hợp nhất?",
+    a: [
+      "Bỏ qua tất cả bài tập.",
+      "Tự trách bản thân vì không làm được.",
+      "Chia nhỏ nhiệm vụ và hỏi người có thể hỗ trợ."
+    ],
+    correct: 2,
+    explain: "Đúng rồi! Chia nhỏ nhiệm vụ giúp việc học dễ thực hiện hơn. Chủ động hỏi cũng là một kỹ năng tốt."
+  },
+  {
+    q: "Bạn chứng kiến một bạn học bị bắt nạt. Bạn nên:",
+    a: [
+      "Báo giáo viên hoặc người lớn có trách nhiệm.",
+      "Tự đối đầu với người đang gây nguy hiểm.",
+      "Quay video rồi đăng lên mạng."
+    ],
+    correct: 0,
+    explain: "Chính xác! Hãy ưu tiên an toàn và báo cho người lớn có trách nhiệm."
+  },
+  {
+    q: "Một tài khoản lạ yêu cầu địa chỉ nhà và tên trường của bạn. Bạn sẽ:",
+    a: [
+      "Gửi ngay để kết bạn.",
+      "Không cung cấp, dừng trò chuyện và báo người lớn.",
+      "Hỏi thêm xem họ muốn làm gì."
+    ],
+    correct: 1,
+    explain: "Rất tốt! Thông tin cá nhân cần được bảo vệ. Đừng chia sẻ với tài khoản lạ."
+  },
+  {
+    q: "Điều nào thể hiện bản lĩnh thực sự?",
+    a: [
+      "Không bao giờ nhờ ai giúp đỡ.",
+      "Luôn cố chịu đựng mọi chuyện một mình.",
+      "Biết đối diện thử thách và tìm sự hỗ trợ khi cần."
+    ],
+    correct: 2,
+    explain: "Hoàn toàn chính xác! Bản lĩnh không phải là làm mọi thứ một mình."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  answered = false;
+  const item = questions[current];
+
+  document.getElementById("question").textContent = item.q;
+  document.getElementById("game-number").textContent =
+    `THỬ THÁCH ${current + 1} / ${questions.length}`;
+  document.getElementById("game-score").textContent = `⭐ Điểm: ${score}`;
+  document.getElementById("game-progress").style.width =
+    (current / questions.length * 100) + "%";
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("game-status").textContent = "Hãy chọn đáp án đúng!";
+  document.getElementById("next-btn").disabled = true;
+  document.getElementById("next-btn").textContent =
+    current === questions.length - 1 ? "Xem kết quả →" : "Tiếp theo →";
+
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
+
+  item.a.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.className = "answer";
+    btn.textContent = String.fromCharCode(65 + index) + ". " + answer;
+    btn.onclick = () => chooseAnswer(index, btn);
+    answers.appendChild(btn);
+  });
+}
+
+function chooseAnswer(index, button) {
+  if (answered) return;
+  answered = true;
+
+  const item = questions[current];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === item.correct) btn.classList.add("correct");
+  });
+
+  if (index === item.correct) {
+    score++;
+    button.classList.add("correct");
+    document.getElementById("feedback").textContent = "🎉 " + item.explain;
+  } else {
+    button.classList.add("wrong");
+    document.getElementById("feedback").textContent =
+      "💡 Chưa chính xác. " + item.explain;
+  }
+
+  document.getElementById("game-score").textContent = `⭐ Điểm: ${score}`;
+  document.getElementById("game-status").textContent = "Đã hoàn thành câu hỏi!";
+  document.getElementById("next-btn").disabled = false;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  if (current < questions.length - 1) {
+    current++;
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("game-progress").style.width = "100%";
+  document.getElementById("game-number").textContent = "HOÀN THÀNH!";
+  document.getElementById("question").textContent =
+    `Bạn đạt ${score}/${questions.length} điểm!`;
+
+  document.getElementById("answers").innerHTML =
+    `<div class="card" style="text-align:center">
+      <div style="font-size:55px">${score >= 4 ? "🏆" : "🌱"}</div>
+      <h3>${score === 5 ? "PERFECT!" : score >= 3 ? "GREAT JOB!" : "KEEP LEARNING!"}</h3>
+      <p>${score === 5
+        ? "Bạn đã vượt qua tất cả thử thách!"
+        : "Mỗi câu trả lời là một cơ hội để học thêm kỹ năng an toàn."}</p>
+    </div>`;
+
+  document.getElementById("feedback").textContent =
+    "Hãy ghi nhớ: Từ chối – Rời đi – Tìm giúp đỡ.";
+  document.getElementById("game-status").textContent = "Bạn đã hoàn thành!";
+  document.getElementById("next-btn").textContent = "Chơi lại ↻";
+  document.getElementById("next-btn").disabled = false;
+  document.getElementById("next-btn").onclick = restartGame;
+}
+
+function restartGame() {
+  current = 0;
+  score = 0;
+  document.getElementById("next-btn").onclick = nextQuestion;
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
